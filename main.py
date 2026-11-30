@@ -7,46 +7,43 @@ print(f"Hello {player_one_name}, you will be Player One.")
 player_two_name = input("Welcome Player Two! Please enter your name:")
 print(f"Hello {player_two_name}, you will be Player Two.")
 
+winning_score = 5
+players = [player_one_name, player_two_name]
+scores = [0, 0]
+current_player = 0
 target_number = random.randint(1, 5)
 
-print(f"There is a number between 1 and 100. Try to guess it!")
 
-p1_score = 0 
-p2_score = 0
+def play_turn(player_name, target_number):
+    print(f"{player_name}, it's your turn to guess!")
+    guess = int(input("Your guess: "))
 
-players = [player_one_name, player_two_name]
-current_player = 0
-successful_hits = []
-print(f"{players[current_player]}, it's your turn to guess!")
-p1_attempt = input()
-p1_attempt = int(p1_attempt)  
+    if guess == target_number:
+        print(f"Congratulations, {player_name}!")
+        return True
 
-if p1_attempt == target_number:
-    print(f"Congratulations {player_one_name}! You guessed the number correctly!")
-    p1_score += 1
-    successful_hits.append(player_one_name)
-else:
-    print(f"Sorry {player_one_name}, that's not the correct number.")
+    print(f"Sorry, {player_name}, that's not correct.")
+    return False
 
 
+def choose_new_target(previous_target):
+    possible_targets = [
+        number for number in range(1, 6) if number != previous_target
+    ]
+    return random.choice(possible_targets)
 
 
+while max(scores) < winning_score:
+    if play_turn(players[current_player], target_number):
+        scores[current_player] += 1
+        if max(scores) < winning_score:
+            target_number = choose_new_target(target_number)
 
-current_player=1-current_player
+    print(f"{players[0]} score: {scores[0]}, {players[1]} score: {scores[1]}")
+    current_player = 1 - current_player
 
-print(f"{players[current_player]}, it's your turn to guess!")
+winner = scores.index(winning_score)
+print(f"{players[winner]} wins!")
 
-p2_attempt = input()
-p2_attempt = int(p2_attempt)  
-
-
-if p2_attempt == target_number:
-    print(f"Congratulations {player_two_name}! You guessed the number correctly!")
-    p2_score += 1
-    successful_hits.append(player_two_name)
-else:
-    print(f"Sorry {player_two_name}, that's not the correct number.")
-     
- 
 
 
